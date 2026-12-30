@@ -129,29 +129,66 @@ Methods:
 These groups approximate genomic composition similarity
 and do not represent confirmed phylogenetic lineages.
 
+
 ### Stage 8: Model Optimisation
 
 ```bash
 python tune_logistic_1000.py
 ```
 
-Evaluate logistic regression hyperparameter settings.
+Evaluate nine logistic regression regularisation values:
 
-### Stage 9: Final Model Evaluation
+0.001, 0.01, 0.1, 0.3, 1, 3, 10, 30 and 100.
+
+Five-fold stratified cross-validation is used to compare
+ROC-AUC, Average Precision, F1-score, MCC and accuracy.
+
+C = 0.3 achieved the highest mean performance across
+all five reported metrics.
+
+Hyperparameter optimisation was performed using the
+complete dataset and represents exploratory model selection.
+
+
+
+### Stage 9: Retrospective Train-Test Evaluation
 
 ```bash
 python final_test_1000.py
 ```
 
+Model configuration:
+
+- Logistic Regression
+- Regularisation parameter C = 0.3
+- Stratified 80:20 train-test split
+- Random seed = 42
+- Classification threshold = 0.5
+
 Reported evaluation metrics:
 
 - ROC-AUC
-- Precision-recall performance
-- F1-score
+- Average Precision (AP)
+- Binary F1-score for the resistant class
 - Matthews correlation coefficient
 - Accuracy
 - Sensitivity
 - Specificity
+
+The StandardScaler and final logistic regression model
+are fitted using the training partition only.
+
+However, the complete dataset was previously used for
+model comparison and hyperparameter optimisation.
+
+Therefore, the test partition is not independent of
+earlier model-selection decisions. The results represent
+exploratory internal evaluation rather than independent
+validation.
+
+Some original scripts and figures use PR-AUC to refer
+to Average Precision.
+
 
 ### Stage 10: Feature Interpretation
 
@@ -198,17 +235,54 @@ and generated results are excluded from version control.
 
 Selected result visualisations are available in figures/.
 
+
 ## 6. Reproducibility Status
 
-This document describes the provisional computational
-workflow based on the existing implementation.
+This document describes the computational workflow
+based on the existing implementation.
 
-Exact script dependencies, genome retrieval commands
-and end-to-end execution require further verification.
+Python syntax checks and installed dependency
+compatibility checks have been completed.
 
-The independence of the held-out evaluation and potential
-data leakage must also be reviewed.
+All 20 recorded composition-grouped cross-validation
+fold evaluations reported zero group overlap between
+training and validation partitions.
 
-This project is intended for research and educational
-purposes, not clinical decision-making.
+However, exact script dependencies, genome retrieval
+commands and complete end-to-end execution require
+further verification.
 
+## 7. Methodological Limitations
+
+- Composition-based clusters are proxies for genomic
+  similarity, not confirmed phylogenetic lineages.
+
+- Group definition uses scaling, PCA and clustering
+  on the complete feature dataset.
+
+- Random cross-validation may include genetically
+  similar isolates across training and validation folds.
+
+- The retrospective test partition was not independent
+  of earlier model-selection decisions.
+
+- Nested cross-validation and independent external
+  validation were not performed.
+
+- Concatenating FASTA contigs may introduce artificial
+  junction-spanning k-mers.
+
+- Statistical associations do not establish causal
+  resistance mechanisms.
+
+## 8. Future Improvements
+
+- Implement nested cross-validation.
+- Perform independent external validation.
+- Investigate validated genomic distance measures.
+- Improve contig-aware k-mer extraction.
+- Automate genome acquisition and workflow execution.
+
+This project is an exploratory research prototype
+intended for research and educational purposes,
+not clinical decision-making.
