@@ -1,0 +1,28 @@
+# Genomic datasets
+data/
+
+# Models and research results
+models/
+results/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Sensitive configuration
+.env
+.env.*
+
+# macOS files
+.DS_Store
+
+# Jupyter files
+.ipynb_checkpoints/
+
+# Logs
+*.log
