@@ -1,3 +1,29 @@
+
+## Results and Visualisations
+
+### 1. Receiver Operating Characteristic (ROC) Curve
+
+The final logistic regression model achieved a ROC-AUC of 0.8559 on the held-out test set.
+
+![ROC Curve](figures/final_test_roc_curve.png)
+
+### 2. Precision-Recall Curve
+
+The model achieved a reported PR-AUC of 0.8540 on the held-out test set.
+
+![Precision-Recall Curve](figures/final_test_pr_curve.png)
+
+### 3. Top 20 K-mer Coefficients
+
+Logistic regression coefficients illustrate the associations between selected 4-mer features and ciprofloxacin resistance predictions.
+
+![K-mer Coefficients](figures/top20_kmer_coefficients_1000.png)
+
+### 4. Resistance and Susceptibility-associated K-mers
+
+Visualisation of k-mer features associated with resistant and susceptible phenotypes.
+
+![Resistance and Susceptibility](figures/resistance_susceptibility_kmers_1000.png)
 # K-mer-Based Ciprofloxacin Resistance Prediction in *Escherichia coli*
 
 A bioinformatics and machine learning research project investigating whether genome-wide DNA 4-mer frequencies can distinguish ciprofloxacin-resistant and susceptible *E. coli* isolates.
